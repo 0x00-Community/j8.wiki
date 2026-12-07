@@ -5,6 +5,7 @@ j8 is a JavaScript engine in Rust, layered like V8: V8 Ignition bytecode byte fo
 | Page | What's there |
 |---|---|
 | [[Architecture]] | The crates and how a script flows through them |
+| [[Crates]] | One page per crate: introduction, architecture, extending, design philosophy |
 | [[Testing]] | test262, WebAssembly spec and JS API baselines |
 | [[Contributing]] | Commit convention, branches, pull requests |
 | [[Labels]] | What each issue / PR label means |
