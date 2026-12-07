@@ -3,7 +3,7 @@
 ## Rules
 
 - **Every release goes through a PR and a tag.** No `cargo publish` by hand, no pushing to `main`, no tag without a merged release PR.
-- **All crates share one version.** `j8` and every crate under `crates/` take `version.workspace = true`; a release changes only `[workspace.package].version`, the `j8*` entries of `[workspace.dependencies]` and `Cargo.lock`. Never give one crate a version of its own.
+- **All crates share one version.** `j8` and every crate under `crates/` take `version.workspace = true`; a release changes only `[workspace.package].version`, the `j8*` entries of `[workspace.dependencies]` and `Cargo.lock`. Never give one crate a version of its own. This is enforced: `tools/check-versions.sh` (every crate at one version, `version.workspace = true`, internal dependencies at that version) runs in the `versions` workflow on every PR that touches a manifest, and in the release workflow against the tag — the release fails before publishing anything if a crate differs.
 - Versions follow SemVer while < 1.0: new features or API changes bump the minor (0.6 ⇒ 0.7), fixes only bump the patch (0.6.1 ⇒ 0.6.2).
 
 ## Steps
