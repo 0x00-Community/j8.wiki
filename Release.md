@@ -1,10 +1,17 @@
 # Release
 
-The workspace crates are published to crates.io by the `j8 release` workflow (`.github/workflows/j8-release.yml`).
+## Rules
 
-1. Open a `chore(release): prepare j8 X.Y.Z` PR that bumps the workspace version (see #142 for an example) and merge it.
-2. Tag the merge commit `vX.Y.Z` (it must match the workspace version) and push the tag.
-3. The workflow publishes every workspace crate with the `CRATE_TOKEN` secret; versions already on crates.io are skipped.
-4. To republish an existing tag, run the workflow by hand (`workflow_dispatch`) with the tag.
+- **Every release goes through a PR and a tag.** No `cargo publish` by hand, no pushing to `main`, no tag without a merged release PR.
+- **All crates share one version.** `j8` and every crate under `crates/` take `version.workspace = true`; a release changes only `[workspace.package].version`, the `j8*` entries of `[workspace.dependencies]` and `Cargo.lock`. Never give one crate a version of its own.
+- Versions follow SemVer while < 1.0: new features or API changes bump the minor (0.6 ⇒ 0.7), fixes only bump the patch (0.6.1 ⇒ 0.6.2).
 
-dune (j8dune, its GitHub release and npm packages) is released from its own repository, [0x00-Community/dune](https://github.com/0x00-Community/dune). `samples/*` depend on the published `j8`, so bump them after the release.
+## Steps
+
+1. **Draft the release**: create a draft GitHub release `vX.Y.Z` on `main` with notes generated from the previous tag. A draft creates no tag.
+2. **Release PR**: `chore(release): prepare j8 X.Y.Z` bumps the workspace version and the `j8*` workspace dependencies, plus `Cargo.lock` (example: #149 for 0.7.0, #142 for 0.6.2). Link the draft in the PR.
+3. **Merge** the release PR once everything meant for the version is in; regenerate the draft notes if more PRs landed.
+4. **Publish the draft** on the merge commit. That creates the tag `vX.Y.Z`; the `j8 release` workflow (`.github/workflows/j8-release.yml`) checks that the tag matches the workspace version and publishes every crate to crates.io with the `CRATE_TOKEN` secret (versions already there are skipped).
+5. To republish an existing tag, run the workflow by hand (`workflow_dispatch`) with the tag.
+
+dune (j8dune, its GitHub release and npm packages) is released from its own repository, [0x00-Community/dune](https://github.com/0x00-Community/dune). `samples/*` depend on the published `j8` by version, so bump them in a follow-up PR after the release.
